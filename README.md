@@ -14,8 +14,17 @@ Run any one alone, any two, or all three on the same account. In the bot choose 
 TanQuant result with **“Copy bot setup”** from the combo or merge screen, paste it into the bot, and switch strategies on or off later under
 **🔧 Change Settings → 🧩 Strategies on/off** (to run R-R or DCA without Larry Turtle, switch Larry Turtle off there). The shares of the account are
 set in the same place: with Larry Turtle on, R-R and DCA each take 10–90% and Larry Turtle the rest; with it off, R-R and DCA split 100%.
-Setup texts of the standalone Fibo R-R or USA DCA bots use different rules (stop loss, spacing, splits), so the bot refuses them with the reason and
-what to paste instead — it never trades a different strategy than the one you backtested.
+
+### TanQuant standalone setups
+
+Start with an empty setup and no pending orders. Paste the entire message including the version line and `#END`.
+
+- **Fibo R-R** — send `/fibo` after the bot identifies the symbols. This opens the separate R-R wizard. Confirm each group separately. To return to the combined strategy menu, use `/integrated` after clearing the R-R configuration and resolving orders and positions. Only one engine can run at a time.
+- **USA DCA** — review the up/down buy and take-profit percentages, the vault and the quarter-cut switch per asset before starting. With quarter cut off, insufficient cash skips the buy. This import supports TanQuant's single daily purchase. Custom split schedules are declined.
+
+Standalone Fibo R-R uses its existing 0.05% order fee. The combined engine retains its 0.1% rate. Both use the marketer assigned to the image.
+
+A paste alone never starts new orders. One-way venues cannot hold simultaneous opposing positions in the same contract.
 
 ## Deploy to Render
 
